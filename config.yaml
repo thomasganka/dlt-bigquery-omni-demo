@@ -1,0 +1,10 @@
+# NOTE: Resources are now defined in defs.yaml using Dagster Components
+# This configuration file shows the required environment variables
+
+# Environment variables needed for components:
+# BIGQUERY_PROJECT_ID=demo-company-analytics
+# GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json
+# OMNI_API_KEY=your-omni-api-key
+# OMNI_BASE_URL=https://demo-company.omni.com
+
+# Component configuration is handled declaratively in defs.yaml

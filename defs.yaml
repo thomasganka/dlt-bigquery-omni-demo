@@ -1,0 +1,19 @@
+# Note: DLT assets are defined in Python code using @dlt_assets decorator
+# This file configures resources and any additional component settings
+
+resources:
+  bigquery:
+    config:
+      project: ${BIGQUERY_PROJECT_ID}
+      location: "US"
+      
+  dlt:
+    config:
+      pipeline_name: "demo_pipeline"
+      destination: "bigquery" 
+      credentials: ${GOOGLE_APPLICATION_CREDENTIALS}
+      
+  omni:
+    config:
+      api_key: ${OMNI_API_KEY}
+      base_url: ${OMNI_BASE_URL}

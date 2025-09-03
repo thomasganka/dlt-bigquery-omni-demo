@@ -1,0 +1,105 @@
+version: 2
+
+sources:
+  - name: raw_data
+    description: "Raw data loaded by DLT from various sources"
+    tables:
+      - name: salesforce__accounts
+        description: "Salesforce account data"
+        columns:
+          - name: id
+            description: "Salesforce account ID"
+            tests:
+              - not_null
+              - unique
+          - name: name
+            description: "Account name"
+            tests:
+              - not_null
+          - name: email
+            description: "Primary email address"
+          - name: _dlt_load_id
+            description: "DLT load identifier"
+            tests:
+              - not_null
+
+      - name: stripe__charges
+        description: "Stripe payment charges data"
+        columns:
+          - name: id
+            description: "Stripe charge ID"
+            tests:
+              - not_null
+              - unique
+          - name: customer
+            description: "Customer ID reference"
+          - name: amount
+            description: "Charge amount in cents"
+            tests:
+              - not_null
+          - name: _dlt_load_id
+            description: "DLT load identifier"
+            tests:
+              - not_null
+
+models:
+  - name: stg_customers
+    description: "Staged and cleaned customer data from Salesforce"
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier"
+        tests:
+          - not_null
+          - unique
+      - name: customer_name
+        description: "Customer company name"
+        tests:
+          - not_null
+      - name: email
+        description: "Primary contact email"
+      - name: annual_revenue
+        description: "Customer annual revenue in USD"
+      - name: industry
+        description: "Customer industry classification"
+
+  - name: stg_transactions
+    description: "Staged and cleaned transaction data from Stripe"
+    columns:
+      - name: transaction_id
+        description: "Unique transaction identifier"
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        description: "Customer reference ID"
+      - name: amount
+        description: "Transaction amount in cents"
+        tests:
+          - not_null
+      - name: status
+        description: "Transaction status"
+        tests:
+          - accepted_values:
+              values: ['succeeded']
+
+  - name: customer_360
+    description: "Complete customer 360 view combining CRM and transaction data"
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier"
+        tests:
+          - not_null
+          - unique
+      - name: customer_name
+        description: "Customer company name"
+        tests:
+          - not_null
+      - name: total_transactions
+        description: "Total number of transactions"
+      - name: total_revenue
+        description: "Total revenue from customer"
+      - name: customer_segment
+        description: "Customer segmentation based on revenue"
+        tests:
+          - accepted_values:
+              values: ['Enterprise', 'Mid-Market', 'SMB', 'Prospect']
